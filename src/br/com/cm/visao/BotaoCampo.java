@@ -22,8 +22,8 @@ public class BotaoCampo extends JButton implements CampoObservador, MouseListene
     private final Color BG_MARCADO = new Color(8, 179, 247);
     private final Color BG_EXPLODIR = new Color(189, 66, 68);
     private final Color TEXTO_VERDE = new Color(0, 100, 0);
-    private static final int TAMANHO_PADRAO_ICONE = 20;
-    private static final int TAMANHO_MINIMO_ICONE = 16;
+    private static final int TAMANHO_PADRAO_ICONE = 18;
+    private static final int TAMANHO_MINIMO_ICONE = 14;
     private static final int MARGEM_ICONE = 8;
 
     private final Campo campo;
@@ -77,7 +77,6 @@ public class BotaoCampo extends JButton implements CampoObservador, MouseListene
     private void aplicarEstiloExplodir() {
         setIcon(criarIcone("bomba.png"));
         setText("");
-        setBackground(BG_EXPLODIR);
         setOpaque(true);
         setContentAreaFilled(true);
         setFocusPainted(false);

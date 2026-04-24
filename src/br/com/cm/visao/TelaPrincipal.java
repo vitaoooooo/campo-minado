@@ -7,11 +7,13 @@ import javax.swing.*;
 @SuppressWarnings("serial")
 public class TelaPrincipal extends JFrame {
 
+    private final Tabuleiro tabuleiro;
+
     public TelaPrincipal() {
-        Tabuleiro tabuleiro = new Tabuleiro(16, 30,50);
+        this.tabuleiro = new Tabuleiro(16, 30,50);
         PainelTabuleiro painelTabuleiro = new PainelTabuleiro(tabuleiro);
 
-        add(new PainelTabuleiro(tabuleiro));
+        add(painelTabuleiro);
 
         setTitle("Campo Minado");
         setSize(690,438);
@@ -20,10 +22,20 @@ public class TelaPrincipal extends JFrame {
         setVisible(true);
     }
 
+    public void reiniciarJogo() {
+        tabuleiro.reiniciar();
+    }
+
+    public void voltarAoMenu() {
+        dispose();
+        new TelaInicial();
+    }
+
+
 
     public static void main(String[] args) {
 
-        new TelaPrincipal();
+        new TelaInicial();
     }
 
 }

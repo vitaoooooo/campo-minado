@@ -14,17 +14,36 @@ public class PainelTabuleiro extends JPanel {
 
         tabuleiro.paraCada(c -> add(new BotaoCampo(c)));
 
-        tabuleiro.registrarObservador(e -> {
+        tabuleiro.registrarObservador(e -> SwingUtilities.invokeLater(() -> {
+            String mensagem = e.isGanhou()
+                    ? "Voce ganhou! O que deseja fazer agora?"
+                    : "Voce perdeu! O que deseja fazer agora?";
 
-            SwingUtilities.invokeLater(() -> {
-                if (e.isGanhou()) {
-                    JOptionPane.showMessageDialog(this, "Voce ganhou!");
+            String[] opcoes = {"Reiniciar", "Menu Principal"};
+            int escolha = JOptionPane.showOptionDialog(
+                    this,
+                    mensagem,
+                    "Fim de partida",
+                    JOptionPane.DEFAULT_OPTION,
+                    e.isGanhou() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE,
+                    null,
+                    opcoes,
+                    opcoes[0]
+            );
+
+            var janela = SwingUtilities.getWindowAncestor(this);
+            if (janela instanceof TelaPrincipal telaPrincipal) {
+                if (escolha == 1) {
+                    telaPrincipal.voltarAoMenu();
                 } else {
-                    JOptionPane.showMessageDialog(this, "Voce perdeu");
+                    telaPrincipal.reiniciarJogo();
                 }
-
+            } else if (escolha != 1) {
                 tabuleiro.reiniciar();
-            });
-        });
+            } else if (janela != null) {
+                janela.dispose();
+                new TelaInicial();
+            }
+        }));
     }
 }
